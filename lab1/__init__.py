@@ -21,6 +21,8 @@ WORLD_COLOR_HOME = "blue"
 AGENT_MYVACUUMAGENT = 1
 AGENT_RANDOM = 2
 AGENT_REACTIVE = 3
+SEARCH_MODE_BFS = "BFS"
+SEARCH_MODE_DFS = "DFS"
 
 class Lab1:
     """
@@ -106,6 +108,16 @@ class Lab1:
             ("MyVacuumAgent", AGENT_MYVACUUMAGENT),
             ("RandomAgent", AGENT_RANDOM),
             ("ReactiveAgent", AGENT_REACTIVE),
+
+            always_trigger_onselect=True
+        )
+
+        # Search mode for MyVacuumAgent
+        self.search_mode_getter = self.create_selection_menu(
+            self.update_all,
+
+            ("BFS", SEARCH_MODE_BFS),
+            ("DFS", SEARCH_MODE_DFS),
 
             always_trigger_onselect=True
         )
@@ -465,7 +477,7 @@ class Lab1:
         venv = VacuumEnvironment(*self.grid_dims_getter(), self.dirt_bias_getter(), self.wall_bias_getter(), self.seed_getter())
         selected_agent = self.agent_getter()
         if selected_agent == AGENT_MYVACUUMAGENT:
-            agent = MyVacuumAgent(*self.grid_dims_getter(), self.append_log)
+            agent = MyVacuumAgent(*self.grid_dims_getter(), self.append_log, self.search_mode_getter())
         elif selected_agent == AGENT_RANDOM:
             agent = RandomVacuumAgent(*self.grid_dims_getter(), self.append_log)
         else:

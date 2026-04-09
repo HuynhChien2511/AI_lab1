@@ -20,3 +20,6 @@ Thumbs.db
 # Logs and local env
 *.log
 .env
+
+# Local documents and generated reports
+documents/
